@@ -1,0 +1,15 @@
+# Secrets & local config
+.env
+*.db
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Data & logs (generated locally — regenerate with the generator script)
+data/raw/*.csv
+logs/

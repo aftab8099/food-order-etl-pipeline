@@ -1,0 +1,28 @@
+# MySQL 8 for the Food Order ETL Pipeline.
+# Usage:
+#   cp .env.example .env        # set a strong MYSQL_PASSWORD
+#   docker compose up -d
+#   python etl/run.py --mysql   # or: python -m etl.run --mysql
+# The database `food_orders` is created automatically by the init script.
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: food_orders_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_PASSWORD:-change_me_strong_password}
+      MYSQL_DATABASE: food_orders
+      MYSQL_USER: ${MYSQL_USER:-etl_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-change_me_strong_password}
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_PASSWORD:-change_me_strong_password}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mysql_data:

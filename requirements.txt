@@ -1,0 +1,7 @@
+# Food Order ETL Pipeline — Python + MySQL + Power BI
+# (Original implementation of the DataVidhya project brief.
+#  All data is SYNTHETIC demo data — not real Swiggy/Zomato data.)
+mysql-connector-python>=8.3
+pandas>=2.0
+matplotlib>=3.8
+pytest>=8.0
